@@ -1,0 +1,113 @@
+{
+  "theme_strategy": "Light Theme (Archetype 1: Organic & Earthy combined with Swiss Authority). Since the institution is 'Centro Universitário Cidade Verde', the design must feel rooted, trusted, and academic, avoiding generic SaaS blue. We will use a parchment-like warm background paired with a deeply authoritative forest green.",
+  "typography": {
+    "instructions": "Use specific font pairings to convey institutional authority and data clarity.",
+    "fonts": [
+      {
+        "role": "Headings (H1, H2, Official Certificates)",
+        "family": "Cormorant Garamond",
+        "weight": "font-bold or font-semibold",
+        "description": "Used for the main verification titles, university name, and certificate headers to give an official, physical document feel."
+      },
+      {
+        "role": "Body, UI, Data Tables, Inputs",
+        "family": "IBM Plex Sans",
+        "weight": "font-normal, font-medium",
+        "description": "Used for all functional UI elements. Provides high readability and a structured, technical aesthetic suitable for a validation portal."
+      }
+    ],
+    "scale_rules": [
+      "H1 (Hero): text-4xl sm:text-5xl (tracking-tight) text-primary",
+      "H2 (Section): text-2xl sm:text-3xl (tracking-tight)",
+      "Body: text-base text-muted-foreground",
+      "Labels: text-xs tracking-[0.2em] uppercase font-semibold"
+    ]
+  },
+  "colors": {
+    "palette": {
+      "background": "#F5F5F0",
+      "foreground": "#0A2A1B",
+      "primary": "#0A2A1B",
+      "primary-foreground": "#FFFFFF",
+      "secondary": "#E5E5DE",
+      "secondary-foreground": "#0A2A1B",
+      "card": "#FFFFFF",
+      "card-foreground": "#0A2A1B",
+      "border": "#D1D1C7",
+      "accent": "#D4AF37",
+      "accent-foreground": "#0A2A1B"
+    },
+    "instructions_to_main_agent": "Update `tailwind.config.js` and `index.css` to use these exact HEX values translated to HSL variables. DO NOT use generic gray or blue. The background is a warm sand/parchment, and the primary is a very deep, almost black, forest green."
+  },
+  "visual_enhancers": {
+    "surface_strategies": [
+      "The 'Technical/Official' Look: Cards and containers should have sharp edges (rounded-none or rounded-sm max) with 1px solid borders (border-border). Avoid soft, floaty drop shadows. Use crisp, high-contrast borders.",
+      "The 'Tracing Beam/Validation' Effect: For the 'Valid Certificate' success state, use a subtle gold/green glowing border or a solid green banner to indicate verified status."
+    ],
+    "spacing": [
+      "Generous spacing: Use p-8 or p-12 for main content containers to let the validation form breathe.",
+      "Data Density: For the Admin panel, use tight padding (p-3, p-4) to maximize data visibility."
+    ]
+  },
+  "layouts": {
+    "public_home": {
+      "type": "Centered Focus with Asymmetry",
+      "description": "A clean, highly focused search interface. The search box (CPF or Code) is prominently centered. Below or beside it, place the public information regarding 'Portaria MEC nº1095' in a distinct, slightly muted bento-style box to separate legal text from the primary action."
+    },
+    "public_detail": {
+      "type": "Certificate View",
+      "description": "A layout that mimics a physical document structure. Photo on the top left or right, structured grid for student data (Name, CPF, Course, Date), and a clear, high-contrast 'Download PDF' button."
+    },
+    "admin_panel": {
+      "type": "High Density Grid",
+      "description": "A functional dashboard layout. A clear table for the 6 students showing photo thumbnail, name, CPF, and action buttons (Edit, Delete, Upload PDF). Use a slide-out or dialog for adding/editing students."
+    }
+  },
+  "components": {
+    "libraries": [
+      "shadcn/ui (Tables, Inputs, Buttons, Dialogs, Cards)",
+      "lucide-react (Icons)"
+    ],
+    "customizations": [
+      "Inputs: Sharp corners, solid 1px border. Focus state must ring with primary deep green.",
+      "Buttons: Square or rounded-sm corners. Primary button should be Deep Forest Green.",
+      "Tables: Clean, border-collapse style. No floating rows. Solid lines separating rows."
+    ]
+  },
+  "images": {
+    "hero_background": {
+      "url": "https://images.pexels.com/photos/31656148/pexels-photo-31656148.jpeg",
+      "alt": "Modern University Architecture",
+      "usage": "Use as a very faint background texture or hero side-image for the public validation page. If used as background, MUST be covered with a bg-background/90 backdrop-blur-sm overlay so it doesn't distract from the search box."
+    },
+    "greenery_accent": {
+      "url": "https://images.unsplash.com/photo-1784308992921-045da5443625",
+      "alt": "University Greenery",
+      "usage": "Can be used as a visual accent on the login/admin entry screen."
+    }
+  },
+  "accessibility": [
+    "All text must meet APCA contrast guidelines against the background.",
+    "Form inputs must have explicit labels and error states.",
+    "No transparent backgrounds behind text unless heavily blurred."
+  ],
+  "testing": [
+    "All interactive elements MUST include `data-testid` attribute (e.g., `data-testid=\"search-diploma-button\"`, `data-testid=\"admin-login-submit\"`)."
+  ],
+  "instructions_to_main_agent": [
+    "You are building a hybrid full-stack app. Ensure the backend FastAPI routes match the frontend API calls.",
+    "Implement a very simple secret URL path (e.g., /admin-secret-panel) for the admin section as requested, no complex auth required for this specific MVP unless you decide to add basic HTTP auth.",
+    "Do NOT center align the entire App container.",
+    "Make sure the 'Portaria MEC nº1095' text is clearly visible on the homepage.",
+    "Use Lucide icons for validation (CheckCircle, Search, ShieldCheck).",
+    "Install and use 'Cormorant Garamond' and 'IBM Plex Sans' from Google Fonts in index.html or global css."
+  ],
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "Avoid generic, 'on distribution' outputs. Make the frontend distinctive.",
+    "Create depth through layered design elements with z-index hierarchy and crisp borders.",
+    "Never use AI assistant emoji characters (🤖🧠💭💡) for icons.",
+    "Every interaction needs micro-animations (hover states, focus rings).",
+    "Do not use transparent backgrounds under text-heavy elements.",
+    "Prioritize using Shadcn UI components for complex interactions like dialogs and dropdowns."
+  ]
+}
